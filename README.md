@@ -50,10 +50,10 @@ Features:
 ### 🌟 Official Salesforce Resources
 
 #### Trailhead Learning Paths
-- [**Architect Journey: Technical Architect**](https://trailhead.salesforce.com/en/users/strailhead/trailmixes/architect-journey-technical-architect)
-- [**Salesforce Architecture**](https://trailhead.salesforce.com/en/users/strailhead/trailmixes/salesforce-architecture)
-- [**Integration Architecture**](https://trailhead.salesforce.com/en/users/strailhead/trailmixes/integration-architecture)
-- [**Data Architecture and Management**](https://trailhead.salesforce.com/en/users/strailhead/trailmixes/data-architecture-and-management)
+- [**Architect Journey: Technical Architect**](https://trailhead.salesforce.com/trailblazer-community/groups/0F93A0000009N9p)
+- [**Salesforce Architecture**](https://trailhead.salesforce.com/trailblazer-community/groups/0F93A0000009N9p)
+- [**Integration Architecture**](https://trailhead.salesforce.com/trailblazer-community/groups/0F93A0000009N9p)
+- [**Data Architecture and Management**](https://trailhead.salesforce.com/trailblazer-community/groups/0F93A0000009N9p)
 
 #### Official Documentation
 - [**Salesforce Architecture Center**](https://architect.salesforce.com/)
