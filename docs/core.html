@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CTA Checklist</title>
+<style>
+body {font-family: Arial, sans-serif; margin:0; background:#f4f6f9;}
+h1 {text-align:center; padding:20px; background:linear-gradient(90deg,#1e3c72,#2a5298); color:white;}
+.tabs {display:flex; flex-wrap:wrap; background:#222;}
+.tabs button {
+  flex:1; padding:14px; border:none; cursor:pointer;
+  background:#333; color:white; font-weight:bold;
+  transition:0.3s;
+}
+.tabs button:hover {background:#555;}
+.tabs button.active {background:#2a5298;}
+.tabcontent {display:none; padding:20px; animation:fadeEffect 0.5s;}
+@keyframes fadeEffect {from {opacity:0;} to {opacity:1;}}
+ul {columns:2; -webkit-columns:2; -moz-columns:2;}
+li {margin:6px 0;}
+footer {text-align:center; padding:15px; background:#1e3c72; color:white;}
+</style>
+<script>
+function openTab(evt, tabName) {
+  var i, tabcontent, tablinks;
+  tabcontent = document.getElementsByClassName("tabcontent");
+  for (i = 0; i < tabcontent.length; i++) tabcontent[i].style.display = "none";
+  tablinks = document.getElementsByTagName("button");
+  for (i = 0; i < tablinks.length; i++) tablinks[i].classList.remove("active");
+  document.getElementById(tabName).style.display = "block";
+  evt.currentTarget.classList.add("active");
+}
+window.onload = function(){ document.getElementById("defaultOpen").click(); }
+</script>
+</head>
+<body>
+
+<h1>CTA Checklist</h1>
+
+<div class="tabs">
+<button id="defaultOpen" onclick="openTab(event,'System')">System Architecture</button>
+<button onclick="openTab(event,'Security')">Security & Identity</button>
+<button onclick="openTab(event,'Data')">Data Architecture</button>
+<button onclick="openTab(event,'Integration')">Integration</button>
+<button onclick="openTab(event,'DevOps')">DevOps</button>
+<button onclick="openTab(event,'Communication')">Communication</button>
+</div>
+
+<div id="System" class="tabcontent">
+<ul>
+<li>Single Org – Centralized governance model</li>
+<li>Multi Org – Segmented business isolation</li>
+<li>License Strategy – Optimize capability vs cost</li>
+<li>Sandbox Strategy – Environment lifecycle planning</li>
+<li>Org Limits – Platform capacity awareness</li>
+<li>Reporting Architecture – Scalable analytics design</li>
+<li>Mobile Strategy – Device-based user enablement</li>
+<li>Document Management – Secure content storage</li>
+<li>High Availability – Minimize downtime risk</li>
+<li>Disaster Recovery – Business continuity planning</li>
+<li>Hyperforce – Regional cloud infrastructure model</li>
+<li>AppExchange – Managed extensibility approach</li>
+<li>Performance Optimization – UI and query tuning</li>
+<li>Governance Model – Enterprise architectural control</li>
+</ul>
+</div>
+
+<div id="Security" class="tabcontent">
+<ul>
+<li>OWD – Baseline record access model</li>
+<li>Role Hierarchy – Vertical visibility control</li>
+<li>Permission Sets – Flexible access management</li>
+<li>Restriction Rules – Context-based visibility filter</li>
+<li>SSO – Federated authentication integration</li>
+<li>OAuth – Secure delegated authorization</li>
+<li>MFA – Multi-factor identity verification</li>
+<li>Shield Encryption – Data-at-rest protection</li>
+<li>Event Monitoring – User activity tracking</li>
+<li>Guest Security – External access hardening</li>
+<li>Connected Apps – External system authentication</li>
+<li>Identity Provider – Central authentication authority</li>
+<li>Session Policies – Login risk management</li>
+<li>Data Classification – Regulatory compliance tagging</li>
+</ul>
+</div>
+
+<div id="Data" class="tabcontent">
+<ul>
+<li>LDV Strategy – Handle millions of records</li>
+<li>Indexing – Query performance optimization</li>
+<li>Data Skew – Ownership imbalance mitigation</li>
+<li>Archival – Historical data offloading</li>
+<li>Big Objects – Massive dataset storage</li>
+<li>Data Migration – Cutover data transfer plan</li>
+<li>ETL Tools – Transformation automation</li>
+<li>Duplicate Management – Data quality enforcement</li>
+<li>Master-Detail – Strong relational integrity</li>
+<li>Lookup – Flexible object association</li>
+<li>CDC – Real-time data change streaming</li>
+<li>Data Governance – Ownership and stewardship</li>
+<li>Encryption Impact – Search and filter tradeoffs</li>
+<li>Data Lifecycle – Creation to deletion policy</li>
+</ul>
+</div>
+
+<div id="Integration" class="tabcontent">
+<ul>
+<li>Point-to-Point – Direct system integration</li>
+<li>Hub-and-Spoke – Centralized middleware routing</li>
+<li>API-led Connectivity – Layered API abstraction</li>
+<li>REST API – Lightweight web services</li>
+<li>SOAP API – Enterprise-grade protocol integration</li>
+<li>Bulk API – High-volume data processing</li>
+<li>Platform Events – Event-driven messaging</li>
+<li>Streaming API – Real-time notifications</li>
+<li>Outbound Messaging – Declarative push integration</li>
+<li>Named Credentials – Secure endpoint management</li>
+<li>MuleSoft – Enterprise integration platform</li>
+<li>Retry Strategy – Fault tolerance mechanism</li>
+<li>Idempotency – Prevent duplicate processing</li>
+<li>API Versioning – Backward compatibility control</li>
+</ul>
+</div>
+
+<div id="DevOps" class="tabcontent">
+<ul>
+<li>SDLC – Structured delivery lifecycle</li>
+<li>Agile – Iterative incremental delivery</li>
+<li>Git Strategy – Source control governance</li>
+<li>CI/CD – Automated build and deploy</li>
+<li>Scratch Orgs – Ephemeral dev environments</li>
+<li>Unlocked Packages – Modular deployment model</li>
+<li>Code Review – Quality gate enforcement</li>
+<li>Static Analysis – Automated code scanning</li>
+<li>Test Coverage – Deployment readiness metric</li>
+<li>Release Governance – Controlled production changes</li>
+<li>Rollback Plan – Deployment recovery approach</li>
+<li>Environment Management – Multi-stage pipeline</li>
+<li>Risk Mitigation – Technical issue prevention</li>
+<li>Capacity Planning – Scalability forecasting</li>
+</ul>
+</div>
+
+<div id="Communication" class="tabcontent">
+<ul>
+<li>Architecture Diagrams – Visual system representation</li>
+<li>ERDs – Data relationship modeling</li>
+<li>Tradeoff Analysis – Design decision justification</li>
+<li>Risk Heatmap – Impact probability visualization</li>
+<li>Executive Storytelling – Business alignment narrative</li>
+<li>Stakeholder Mapping – Influence identification</li>
+<li>Non-Functional Requirements – Performance and scale clarity</li>
+<li>Roadmap Planning – Phased delivery strategy</li>
+<li>Objection Handling – Design defense articulation</li>
+<li>Governance Alignment – Enterprise compliance integration</li>
+<li>Cost Modeling – Financial impact analysis</li>
+<li>RACI Model – Responsibility mapping</li>
+<li>Change Management – Adoption enablement strategy</li>
+<li>Q&A Defense – Review board resilience</li>
+</ul>
+</div>
+
+<footer>
+Prepared by Srini Pusuluri
+</footer>
+
+</body>
+</html>

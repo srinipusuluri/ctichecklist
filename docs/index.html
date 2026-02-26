@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Certified Technical Architect (CTA) Exam - Comprehensive Study Guide</title>
+<meta name="description" content="Complete guide for Salesforce Certified Technical Architect exam preparation">
+<meta name="keywords" content="Salesforce CTA, Technical Architect, Salesforce Certification, CTA Exam">
+<style>
+:root {
+  --primary-color: #0070D2;
+  --secondary-color: #1589EE;
+  --accent-color: #FFB800;
+  --text-color: #333;
+  --light-bg: #f8f9fa;
+  --card-bg: #ffffff;
+  --border-color: #e9ecef;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  margin: 0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+/* Header Styles */
+header {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+}
+
+.hero {
+  background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.7) 100%);
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.hero p {
+  font-size: 1.2rem;
+  color: #666;
+  max-width: 800px;
+  margin: 0 auto 30px;
+}
+
+.cta-badge {
+  display: inline-block;
+  background: var(--primary-color);
+  color: white;
+  padding: 10px 25px;
+  border-radius: 50px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 15px rgba(0,112,210,0.3);
+}
+
+/* Navigation */
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 5px;
+  margin: 20px auto;
+  max-width: 1000px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+}
+
+.tabs button {
+  flex: 1;
+  padding: 15px 20px;
+  border: none;
+  cursor: pointer;
+  background: transparent;
+  color: white;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+}
+
+.tabs button:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.tabs button.active {
+  background: white;
+  color: var(--primary-color);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  font-weight: 700;
+}
+
+/* Tab Content */
+.tab-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px 40px;
+}
+
+.tabcontent {
+  display: none;
+  animation: fadeEffect 0.5s;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  padding: 30px;
+  margin-top: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  backdrop-filter: blur(10px);
+}
+
+@keyframes fadeEffect {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Content Grid */
+.content-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.card h3 {
+  color: var(--primary-color);
+  margin-bottom: 15px;
+  font-size: 1.3rem;
+  border-bottom: 2px solid var(--primary-color);
+  padding-bottom: 10px;
+}
+
+ul {
+  list-style: none;
+  columns: 2;
+  -webkit-columns: 2;
+  -moz-columns: 2;
+  gap: 15px;
+}
+
+li {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: background-color 0.3s ease;
+  position: relative;
+  padding-left: 30px;
+}
+
+li:hover {
+  background-color: var(--light-bg);
+}
+
+li:before {
+  content: "✓";
+  position: absolute;
+  left: 10px;
+  color: var(--primary-color);
+  font-weight: bold;
+}
+
+/* Exam Info Section */
+.exam-info {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  padding: 40px 20px;
+  text-align: center;
+  margin: 40px 0;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,112,210,0.3);
+}
+
+.exam-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  max-width: 1000px;
+  margin: 30px auto 0;
+}
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 30px;
+  border-radius: 12px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.stat-label {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  margin-top: 40px;
+  border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2rem;
+  }
+  
+  .hero p {
+    font-size: 1rem;
+  }
+  
+  ul {
+    columns: 1;
+    -webkit-columns: 1;
+    -moz-columns: 1;
+  }
+  
+  .tabs {
+    flex-direction: column;
+  }
+  
+  .tabs button {
+    margin-bottom: 5px;
+  }
+}
+
+/* Animation for checklist items */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+li {
+  animation: slideIn 0.5s ease-out;
+}
+
+/* Progress indicators */
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: #e9ecef;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  width: 0%;
+  transition: width 1s ease-in-out;
+}
+
+/* Study tips section */
+.tips-section {
+  background: var(--light-bg);
+  padding: 30px;
+  border-radius: 16px;
+  margin: 30px 0;
+  border-left: 5px solid var(--primary-color);
+}
+
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.tip-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+}
+
+.tip-card h4 {
+  color: var(--primary-color);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.tip-card h4:before {
+  content: "💡";
+  margin-right: 10px;
+  font-size: 1.5rem;
+}
+</style>
+<script>
+function openTab(evt, tabName) {
+  var i, tabcontent, tablinks;
+  tabcontent = document.getElementsByClassName("tabcontent");
+  for (i = 0; i < tabcontent.length; i++) tabcontent[i].style.display = "none";
+  tablinks = document.getElementsByTagName("button");
+  for (i = 0; i < tablinks.length; i++) tablinks[i].classList.remove("active");
+  document.getElementById(tabName).style.display = "block";
+  evt.currentTarget.classList.add("active");
+}
+window.onload = function(){ document.getElementById("defaultOpen").click(); }
+</script>
+</head>
+<body>
+
+<!-- Hero Section -->
+<section class="hero">
+  <h1>Salesforce Certified Technical Architect</h1>
+  <p>The pinnacle of Salesforce technical certification - demonstrating mastery of complex enterprise solutions</p>
+  <a href="https://srinipusuluri.github.io/sfdccta2026/" target="_blank" class="cta-badge">Mock Exams</a>
+</section>
+
+
+<!-- Navigation Tabs -->
+<div class="nav-container">
+  <div class="tabs">
+    <button id="defaultOpen" onclick="openTab(event,'System')">System Architecture</button>
+    <button onclick="openTab(event,'Security')">Security & Identity</button>
+    <button onclick="openTab(event,'Data')">Data Architecture</button>
+    <button onclick="openTab(event,'Integration')">Integration</button>
+    <button onclick="openTab(event,'DevOps')">DevOps</button>
+    <button onclick="openTab(event,'Communication')">Communication</button>
+    <button onclick="openTab(event,'Study')">Study Resources</button>
+  </div>
+</div>
+
+<!-- Study Resources Tab -->
+<div id="Study" class="tabcontent">
+  <div class="content-grid">
+    <div class="card">
+      <h3>📚 Official Salesforce Resources</h3>
+      <ul>
+        <li><strong>Salesforce Documentation:</strong> Comprehensive platform guides and references</li>
+        <li><strong>Trailhead:</strong> Interactive learning modules and hands-on exercises</li>
+        <li><strong>Architecture Center:</strong> Best practices and design patterns</li>
+        <li><strong>Developer Forums:</strong> Community discussions and expert answers</li>
+        <li><strong>Salesforce Help:</strong> Official support and knowledge base</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>🎓 Training & Certification</h3>
+      <ul>
+        <li><strong>Salesforce Training:</strong> Official instructor-led courses</li>
+        <li><strong>Certification Guide:</strong> Exam preparation materials and objectives</li>
+        <li><strong>Practice Exams:</strong> Simulated exam experience</li>
+        <li><strong>Study Groups:</strong> Peer learning and collaboration</li>
+        <li><strong>Mentor Programs:</strong> Guidance from certified architects</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>📖 Recommended Reading</h3>
+      <ul>
+        <li><strong>Salesforce Platform Fundamentals:</strong> Core platform concepts</li>
+        <li><strong>Architect Core Exam Guide:</strong> Detailed exam preparation</li>
+        <li><strong>Design Patterns for Salesforce:</strong> Architectural best practices</li>
+        <li><strong>Enterprise Integration Patterns:</strong> Integration design principles</li>
+        <li><strong>Agile Architecture:</strong> Modern architectural methodologies</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>🛠️ Tools & Resources</h3>
+      <ul>
+        <li><strong>Salesforce CLI:</strong> Command-line interface for development</li>
+        <li><strong>VS Code Extensions:</strong> Enhanced development experience</li>
+        <li><strong>Architecture Review Tools:</strong> Code analysis and optimization</li>
+        <li><strong>Performance Monitoring:</strong> Application and system metrics</li>
+        <li><strong>Security Scanners:</strong> Vulnerability detection and remediation</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>🌐 Community & Networking</h3>
+      <ul>
+        <li><strong>Stack Exchange:</strong> Q&A platform for technical questions</li>
+        <li><strong>GitHub Repositories:</strong> Open-source projects and examples</li>
+        <li><strong>Meetup Groups:</strong> Local Salesforce community events</li>
+        <li><strong>Conferences:</strong> Dreamforce, World Tours, and regional events</li>
+        <li><strong>LinkedIn Groups:</strong> Professional networking and discussions</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>⏰ Study Schedule Templates</h3>
+      <ul>
+        <li><strong>6-Month Plan:</strong> Comprehensive preparation timeline</li>
+        <li><strong>3-Month Intensive:</strong> Focused study approach</li>
+        <li><strong>Weekly Milestones:</strong> Progress tracking and goals</li>
+        <li><strong>Daily Study Routine:</strong> Consistent learning habits</li>
+        <li><strong>Exam Week Preparation:</strong> Final review and readiness</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>🎯 Exam Preparation Tips</h3>
+      <ul>
+        <li><strong>Hands-on Practice:</strong> Build real solutions and scenarios</li>
+        <li><strong>Mock Exams:</strong> Simulate exam conditions and timing</li>
+        <li><strong>Peer Review:</strong> Get feedback on architectural decisions</li>
+        <li><strong>Documentation Practice:</strong> Create architecture diagrams and documentation</li>
+        <li><strong>Time Management:</strong> Practice pacing for exam sections</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>💡 Success Strategies</h3>
+      <ul>
+        <li><strong>Understand the Business:</strong> Focus on business requirements and constraints</li>
+        <li><strong>Think Holistically:</strong> Consider all aspects of the solution</li>
+        <li><strong>Justify Decisions:</strong> Be prepared to explain architectural choices</li>
+        <li><strong>Stay Current:</strong> Keep up with latest Salesforce features and best practices</li>
+        <li><strong>Practice Communication:</strong> Develop clear and concise explanation skills</li>
+      </ul>
+    </div>
+  </div>
+  
+  <div class="tips-section">
+    <h3>🚀 Final Exam Tips</h3>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <h4>Rest Well</h4>
+        <p>Get adequate sleep before the exam to ensure peak mental performance.</p>
+      </div>
+      <div class="tip-card">
+        <h4>Stay Calm</h4>
+        <p>Maintain composure and confidence throughout the exam process.</p>
+      </div>
+      <div class="tip-card">
+        <h4>Read Carefully</h4>
+        <p>Take time to understand each question and requirement fully.</p>
+      </div>
+      <div class="tip-card">
+        <h4>Manage Time</h4>
+        <p>Allocate time wisely across all exam sections and questions.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- System Architecture Tab -->
+<div id="System" class="tabcontent">
+  <div class="content-grid">
+    <div class="card">
+      <h3>🏢 Single Org Strategy</h3>
+      <ul>
+        <li>Centralized governance model for unified business processes</li>
+        <li>Shared data model and security architecture</li>
+        <li>Consolidated reporting and analytics</li>
+        <li>Reduced complexity in integrations</li>
+        <li>Challenges: Data volume, customization conflicts, release management</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>🏗️ Multi Org Architecture</h3>
+      <ul>
+        <li>Business unit isolation for regulatory or operational requirements</li>
+        <li>Independent release cycles and customization</li>
+        <li>Shared services architecture for common functionality</li>
+        <li>Master Data Management for data synchronization</li>
+        <li>Integration complexity and data consistency challenges</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>🎫 License Optimization</h3>
+      <ul>
+        <li>User license types: Salesforce, Platform, Community, etc.</li>
+        <li>Feature licenses for specific capabilities</li>
+        <li>License sharing and permission set groups</li>
+        <li>Cost analysis vs. business requirements</li>
+        <li>Future growth and scalability considerations</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>🧪 Sandbox Strategy</h3>
+      <ul>
+        <li>Development, QA, UAT, and staging environments</li>
+        <li>Data refresh strategies and volume considerations</li>
+        <li>Metadata deployment lifecycle</li>
+        <li>Environment-specific configurations</li>
+        <li>Cost optimization and resource management</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>📊 Platform Limits & Governance</h3>
+      <ul>
+        <li>API call limits and optimization strategies</li>
+        <li>Storage limits and data archiving</li>
+        <li>Concurrent user limits and performance tuning</li>
+        <li>Custom code limits (Apex, Visualforce)</li>
+        <li>Monitoring and alerting for limit usage</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>📱 Mobile & UX Strategy</h3>
+      <ul>
+        <li>Lightning Experience optimization</li>
+        <li>Mobile app configuration and customization</li>
+        <li>Performance considerations for mobile users</li>
+        <li>User adoption and training strategies</li>
+        <li>Accessibility and responsive design</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Security & Identity Tab -->
+<div id="Security" class="tabcontent">
+  <div class="content-grid">
+    <div class="card">
+      <h3>🔐 Object-Level Security</h3>
+      <ul>
+        <li><strong>OWD (Organization-Wide Defaults):</strong> Baseline record access model</li>
+        <li><strong>Role Hierarchy:</strong> Vertical visibility control and data sharing</li>
+        <li><strong>Sharing Rules:</strong> Automated data access expansion</li>
+        <li><strong>Manual Sharing:</strong> Ad-hoc access grants</li>
+        <li><strong>Restriction Rules:</strong> Context-based visibility filters</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>🔑 Identity & Access Management</h3>
+      <ul>
+        <li><strong>SSO (Single Sign-On):</strong> Federated authentication integration</li>
+        <li><strong>OAuth 2.0:</strong> Secure delegated authorization flows</li>
+        <li><strong>MFA (Multi-Factor Authentication):</strong> Enhanced identity verification</li>
+        <li><strong>Session Policies:</strong> Login risk management and controls</li>
+        <li><strong>Connected Apps:</strong> External system authentication</li>
+        <li><strong>Identity Provider:</strong> Central authentication authority</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>🛡️ Data Protection</h3>
+      <ul>
+        <li><strong>Shield Platform Encryption:</strong> Data-at-rest protection</li>
+        <li><strong>Field-Level Security:</strong> Granular data access control</li>
+        <li><strong>Permission Sets:</strong> Flexible access management</li>
+        <li><strong>Permission Set Groups:</strong> Consolidated permission management</li>
+        <li><strong>Data Classification:</strong> Regulatory compliance tagging</li>
+        <li><strong>Event Monitoring:</strong> User activity tracking and auditing</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>🌐 External User Security</h3>
+      <ul>
+        <li><strong>Community User Licenses:</strong> External user access management</li>
+        <li><strong>Guest User Security:</strong> Public access hardening</li>
+        <li><strong>Sharing Sets:</strong> Automated external user access</li>
+        <li><strong>Sharing Groups:</strong> Complex external sharing scenarios</li>
+        <li><strong>Site.com Security:</strong> Public website access controls</li>
+        <li><strong>API Security:</strong> External integration authentication</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>🔒 Advanced Security Features</h3>
+      <ul>
+        <li><strong>Custom Permissions:</strong> Fine-grained feature access</li>
+        <li><strong>Security Health Check:</strong> Platform security assessment</li>
+        <li><strong>Compliance Cockpit:</strong> Regulatory compliance monitoring</li>
+        <li><strong>Field Audit Trail:</strong> Data change tracking</li>
+        <li><strong>Event Monitoring API:</strong> Programmatic security monitoring</li>
+        <li><strong>Secure Agent:</strong> Hybrid integration security</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>⚠️ Security Best Practices</h3>
+      <ul>
+        <li>Principle of least privilege implementation</li>
+        <li>Regular security reviews and audits</li>
+        <li>Secure coding practices for custom development</li>
+        <li>Third-party app security assessment</li>
+        <li>Incident response and breach notification procedures</li>
+        <li>Security training and awareness programs</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div id="Data" class="tabcontent">
+  <div class="content-grid">
+    <div class="card">
+      <h3>📊 LDV Strategy</h3>
+      <ul>
+        <li>Millions of records handling approach</li>
+        <li>Query performance optimization techniques</li>
+        <li>Indexing strategies for large datasets</li>
+        <li>SOQL query optimization best practices</li>
+        <li>Batch processing for data operations</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>⚖️ Data Skew Mitigation</h3>
+      <ul>
+        <li>Ownership imbalance identification</li>
+        <li>Sharing model optimization</li>
+        <li>Role hierarchy restructuring</li>
+        <li>Queue-based assignment strategies</li>
+        <li>Performance impact analysis</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>🗄️ Data Archival</h3>
+      <ul>
+        <li>Historical data offloading strategies</li>
+        <li>Big Objects implementation</li>
+        <li>External storage integration</li>
+        <li>Archive retrieval mechanisms</li>
+        <li>Compliance and retention policies</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>🔄 Data Migration</h3>
+      <ul>
+        <li>Cutover data transfer planning</li>
+        <li>ETL tool selection and configuration</li>
+        <li>Data validation and quality checks</li>
+        <li>Migration rollback procedures</li>
+        <li>Go-live readiness assessment</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>🔍 Duplicate Management</h3>
+      <ul>
+        <li>Data quality enforcement rules</li>
+        <li>Matching and duplicate detection</li>
+        <li>Automated deduplication workflows</li>
+        <li>Custom duplicate rules</li>
+        <li>Integration with external systems</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>🔗 Data Relationships</h3>
+      <ul>
+        <li>Master-Detail relationship design</li>
+        <li>Lookup relationship optimization</li>
+        <li>Cross-object formula considerations</li>
+        <li>Rollup summary alternatives</li>
+        <li>Relationship performance impact</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>📡 Change Data Capture</h3>
+      <ul>
+        <li>Real-time data change streaming</li>
+        <li>Event-driven architecture patterns</li>
+        <li>Integration with external systems</li>
+        <li>Event monitoring and troubleshooting</li>
+        <li>Performance and cost considerations</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>🛡️ Data Governance</h3>
+      <ul>
+        <li>Data ownership and stewardship</li>
+        <li>Access control and permissions</li>
+        <li>Encryption impact on search and filters</li>
+        <li>Data lifecycle management</li>
+        <li>Compliance and regulatory requirements</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div id="Integration" class="tabcontent">
+  <div class="content-grid">
+    <div class="card">
+      <h3>🔗 Integration Patterns</h3>
+      <ul>
+        <li><strong>Point-to-Point:</strong> Direct system-to-system connections</li>
+        <li><strong>Hub-and-Spoke:</strong> Centralized middleware routing architecture</li>
+        <li><strong>API-led Connectivity:</strong> Layered API abstraction strategy</li>
+        <li><strong>Event-Driven:</strong> Asynchronous messaging patterns</li>
+        <li><strong>Service Mesh:</strong> Microservices communication layer</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>🌐 API Technologies</h3>
+      <ul>
+        <li><strong>REST API:</strong> Lightweight web services for modern integrations</li>
+        <li><strong>SOAP API:</strong> Enterprise-grade protocol for complex operations</li>
+        <li><strong>Bulk API:</strong> High-volume data processing capabilities</li>
+        <li><strong>Metadata API:</strong> Programmatic configuration management</li>
+        <li><strong>Tooling API:</strong> Development and debugging operations</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>📡 Real-time Integration</h3>
+      <ul>
+        <li><strong>Platform Events:</strong> Event-driven messaging for Salesforce</li>
+        <li><strong>Streaming API:</strong> Real-time notifications and updates</li>
+        <li><strong>Outbound Messaging:</strong> Declarative push integration</li>
+        <li><strong>Change Data Capture:</strong> Real-time data change streaming</li>
+        <li><strong>WebSocket Integration:</strong> Bidirectional communication</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>🛡️ Security & Authentication</h3>
+      <ul>
+        <li><strong>Named Credentials:</strong> Secure endpoint management</li>
+        <li><strong>OAuth 2.0:</strong> Secure authorization flows</li>
+        <li><strong>Certificate-based Auth:</strong> X.509 certificate authentication</li>
+        <li><strong>JWT Bearer Flow:</strong> Server-to-server authentication</li>
+        <li><strong>IP Whitelisting:</strong> Network-level security controls</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>🏗️ Enterprise Integration</h3>
+      <ul>
+        <li><strong>MuleSoft:</strong> Enterprise integration platform (Anypoint)</li>
+        <li><strong>Informatica:</strong> Data integration and management</li>
+        <li><strong>Dell Boomi:</strong> Cloud-based integration platform</li>
+        <li><strong>Custom Middleware:</strong> Bespoke integration solutions</li>
+        <li><strong>Enterprise Service Bus:</strong> Centralized integration backbone</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>🔄 Reliability & Resilience</h3>
+      <ul>
+        <li><strong>Retry Strategy:</strong> Fault tolerance and error recovery</li>
+        <li><strong>Idempotency:</strong> Prevent duplicate processing</li>
+        <li><strong>Circuit Breaker:</strong> Fail-fast pattern implementation</li>
+        <li><strong>Rate Limiting:</strong> API usage control and protection</li>
+        <li><strong>Dead Letter Queue:</strong> Failed message handling</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>📊 API Management</h3>
+      <ul>
+        <li><strong>API Versioning:</strong> Backward compatibility control</li>
+        <li><strong>API Documentation:</strong> Comprehensive API specifications</li>
+        <li><strong>API Monitoring:</strong> Performance and usage tracking</li>
+        <li><strong>API Gateway:</strong> Centralized API access control</li>
+        <li><strong>API Analytics:</strong> Usage patterns and optimization insights</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>⚡ Performance Optimization</h3>
+      <ul>
+        <li><strong>Connection Pooling:</strong> Efficient resource utilization</li>
+        <li><strong>Message Queuing:</strong> Asynchronous processing patterns</li>
+        <li><strong>Data Caching:</strong> Reduced API call frequency</li>
+        <li><strong>Batch Processing:</strong> High-volume data operations</li>
+        <li><strong>Load Balancing:</strong> Distribution of integration load</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div id="DevOps" class="tabcontent">
+  <div class="content-grid">
+    <div class="card">
+      <h3>🔄 Software Development Lifecycle</h3>
+      <ul>
+        <li><strong>SDLC:</strong> Structured delivery lifecycle management</li>
+        <li><strong>Agile:</strong> Iterative incremental delivery methodology</li>
+        <li><strong>DevOps Culture:</strong> Collaboration between development and operations</li>
+        <li><strong>Continuous Improvement:</strong> Regular process optimization</li>
+        <li><strong>Feedback Loops:</strong> Rapid iteration based on user feedback</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>📦 Source Control & Versioning</h3>
+      <ul>
+        <li><strong>Git Strategy:</strong> Source control governance and branching models</li>
+        <li><strong>Repository Structure:</strong> Organized codebase architecture</li>
+        <li><strong>Commit Standards:</strong> Consistent commit message conventions</li>
+        <li><strong>Code Ownership:</strong> Clear responsibility assignment</li>
+        <li><strong>Branch Protection:</strong> Quality gates for code changes</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>🚀 Continuous Integration/Deployment</h3>
+      <ul>
+        <li><strong>CI/CD:</strong> Automated build and deploy pipelines</li>
+        <li><strong>Automated Testing:</strong> Comprehensive test suite execution</li>
+        <li><strong>Build Artifacts:</strong> Versioned deployment packages</li>
+        <li><strong>Deployment Automation:</strong> Zero-touch deployment processes</li>
+        <li><strong>Environment Promotion:</strong> Automated staging to production</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>🏗️ Salesforce DevOps Tools</h3>
+      <ul>
+        <li><strong>Scratch Orgs:</strong> Ephemeral development environments</li>
+        <li><strong>Unlocked Packages:</strong> Modular deployment model</li>
+        <li><strong>Source Tracking:</strong> Change management and synchronization</li>
+        <li><strong>Metadata API:</strong> Programmatic deployment capabilities</li>
+        <li><strong>Change Sets:</strong> Point-and-click deployment option</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>✅ Quality Assurance</h3>
+      <ul>
+        <li><strong>Code Review:</strong> Quality gate enforcement and knowledge sharing</li>
+        <li><strong>Static Analysis:</strong> Automated code scanning and quality metrics</li>
+        <li><strong>Test Coverage:</strong> Deployment readiness metric and quality assurance</li>
+        <li><strong>Code Quality Gates:</strong> Automated quality checks</li>
+        <li><strong>Security Scanning:</strong> Vulnerability detection and remediation</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>🔧 Release Management</h3>
+      <ul>
+        <li><strong>Release Governance:</strong> Controlled production changes</li>
+        <li><strong>Rollback Plan:</strong> Deployment recovery approach and procedures</li>
+        <li><strong>Release Scheduling:</strong> Coordinated deployment timing</li>
+        <li><strong>Feature Flags:</strong> Controlled feature rollout</li>
+        <li><strong>Release Documentation:</strong> Comprehensive release notes</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>🌍 Environment Strategy</h3>
+      <ul>
+        <li><strong>Environment Management:</strong> Multi-stage pipeline orchestration</li>
+        <li><strong>Sandbox Strategy:</strong> Development, testing, and staging environments</li>
+        <li><strong>Data Management:</strong> Test data provisioning and management</li>
+        <li><strong>Configuration Management:</strong> Environment-specific settings</li>
+        <li><strong>Environment Monitoring:</strong> Health and performance tracking</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>📊 Operational Excellence</h3>
+      <ul>
+        <li><strong>Risk Mitigation:</strong> Technical issue prevention and management</li>
+        <li><strong>Capacity Planning:</strong> Scalability forecasting and resource allocation</li>
+        <li><strong>Performance Monitoring:</strong> Application and infrastructure metrics</li>
+        <li><strong>Incident Management:</strong> Rapid response and resolution processes</li>
+        <li><strong>Operational Documentation:</strong> Runbooks and troubleshooting guides</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div id="Communication" class="tabcontent">
+  <div class="content-grid">
+    <div class="card">
+      <h3>📊 Architecture Documentation</h3>
+      <ul>
+        <li><strong>Architecture Diagrams:</strong> Visual system representation and component relationships</li>
+        <li><strong>ERDs:</strong> Data relationship modeling and entity dependencies</li>
+        <li><strong>Sequence Diagrams:</strong> Interaction flow and process visualization</li>
+        <li><strong>Deployment Diagrams:</strong> Infrastructure and environment mapping</li>
+        <li><strong>Component Diagrams:</strong> Modular architecture and interface definitions</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>🎯 Decision Making & Analysis</h3>
+      <ul>
+        <li><strong>Tradeoff Analysis:</strong> Design decision justification and impact assessment</li>
+        <li><strong>Risk Heatmap:</strong> Impact probability visualization and risk prioritization</li>
+        <li><strong>Cost-Benefit Analysis:</strong> Financial impact evaluation and ROI calculation</li>
+        <li><strong>SWOT Analysis:</strong> Strengths, weaknesses, opportunities, and threats</li>
+        <li><strong>Decision Trees:</strong> Alternative evaluation and selection criteria</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>🗣️ Executive Communication</h3>
+      <ul>
+        <li><strong>Executive Storytelling:</strong> Business alignment narrative and value proposition</li>
+        <li><strong>Stakeholder Mapping:</strong> Influence identification and engagement strategy</li>
+        <li><strong>Business Case Development:</strong> Justification and strategic alignment</li>
+        <li><strong>Executive Dashboards:</strong> High-level progress and KPI visualization</li>
+        <li><strong>Board Presentations:</strong> Strategic decision-making support</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>📋 Requirements & Planning</h3>
+      <ul>
+        <li><strong>Non-Functional Requirements:</strong> Performance and scale clarity</li>
+        <li><strong>Roadmap Planning:</strong> Phased delivery strategy and milestone definition</li>
+        <li><strong>Technical Specifications:</strong> Detailed implementation requirements</li>
+        <li><strong>User Stories:</strong> Functional requirements and acceptance criteria</li>
+        <li><strong>Use Case Analysis:</strong> Scenario-based requirement gathering</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>🛡️ Governance & Risk Management</h3>
+      <ul>
+        <li><strong>Objection Handling:</strong> Design defense articulation and concern resolution</li>
+        <li><strong>Governance Alignment:</strong> Enterprise compliance integration</li>
+        <li><strong>Compliance Frameworks:</strong> Regulatory and industry standard adherence</li>
+        <li><strong>Audit Preparation:</strong> Documentation and evidence organization</li>
+        <li><strong>Risk Mitigation Plans:</strong> Proactive issue prevention strategies</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>👥 Project Management</h3>
+      <ul>
+        <li><strong>Cost Modeling:</strong> Financial impact analysis and budget forecasting</li>
+        <li><strong>RACI Model:</strong> Responsibility mapping and accountability definition</li>
+        <li><strong>Resource Planning:</strong> Team allocation and skill requirement analysis</li>
+        <li><strong>Timeline Management:</strong> Schedule optimization and milestone tracking</li>
+        <li><strong>Dependency Management:</strong> Critical path analysis and coordination</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>🔄 Change & Adoption</h3>
+      <ul>
+        <li><strong>Change Management:</strong> Adoption enablement strategy and user training</li>
+        <li><strong>Communication Plans:</strong> Stakeholder engagement and information flow</li>
+        <li><strong>Training Programs:</strong> Skill development and knowledge transfer</li>
+        <li><strong>Feedback Mechanisms:</strong> Continuous improvement and user satisfaction</li>
+        <li><strong>Adoption Metrics:</strong> Success measurement and optimization opportunities</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h3>🎤 Presentation & Defense</h3>
+      <ul>
+        <li><strong>Q&A Defense:</strong> Review board resilience and technical justification</li>
+        <li><strong>Technical Presentations:</strong> Complex concept explanation and clarity</li>
+        <li><strong>Workshop Facilitation:</strong> Collaborative design sessions and brainstorming</li>
+        <li><strong>Documentation Review:</strong> Comprehensive analysis and feedback</li>
+        <li><strong>Peer Review Process:</strong> Quality assurance and knowledge sharing</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<footer>
+Prepared by Srini Pusuluri
+</footer>
+
+</body>
+</html>
