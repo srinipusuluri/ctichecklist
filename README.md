@@ -60,6 +60,7 @@ Features:
 - [**Salesforce Technical Architect Certification Guide**](https://trailhead.salesforce.com/help?article=Salesforce-Certified-Technical-Architect-Exam-Guide)
 - [**Salesforce Platform Developer Guide**](https://developer.salesforce.com/docs/atlas.en-us.246.0.platform_app_builder.meta/platform_app_builder/)
 - [**Integration Patterns and Practices**](https://developer.salesforce.com/docs/atlas.en-us.integration_patterns_and_practices.meta/integration_patterns_and_practices/)
+- [**Well-Architected Framework**](https://architect.salesforce.com/docs/architect/well-architected/guide/overview)
 
 ### 📖 Additional Learning Resources
 
